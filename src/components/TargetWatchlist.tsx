@@ -175,7 +175,7 @@ export const TargetWatchlist: React.FC<TargetWatchlistProps> = ({
 
           <div className="space-y-1.5">
             <label className="text-xs font-semibold text-slate-300">
-              Search Player from 522 Master Dataset
+              Search Player from {allPlayers.length} Master Dataset
             </label>
             <div className="relative">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />

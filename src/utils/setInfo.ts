@@ -14,11 +14,12 @@ export interface SetMeta {
 export const getSetMeta = (code?: string): SetMeta => {
   const c = (code || '').trim();
 
-  if (c === 'Marquee Set 1') {
+  if (c.startsWith('Marquee Set')) {
+    const num = c.replace('Marquee Set', '').trim();
     return {
       code: c,
-      name: 'Marquee Set 1',
-      shortLabel: 'Marquee 1',
+      name: c,
+      shortLabel: num ? `Marquee ${num}` : 'Marquee',
       category: 'Marquee',
       role: 'MIXED',
       roleLabel: 'Elite Marquee Players',

@@ -509,7 +509,7 @@ export const AIPlanImportModal: React.FC<AIPlanImportModalProps> = ({
                                 }}
                                 className="underline font-semibold text-indigo-400 hover:text-indigo-300"
                               >
-                                Find in 522 players
+                                Find in {allPlayers.length} players
                               </button>
                             </span>
                           </div>
@@ -600,7 +600,7 @@ export const AIPlanImportModal: React.FC<AIPlanImportModalProps> = ({
             <div className="p-4 rounded-xl bg-slate-950 border border-indigo-500/40 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-indigo-300">
-                  Select matching player from Master 522 Database
+                  Select matching player from Master {allPlayers.length} Database
                 </span>
                 <button
                   onClick={() => setIsSearchingPlayerFor(null)}

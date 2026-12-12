@@ -603,7 +603,7 @@ export const AuctionCompanionHUD: React.FC<AuctionCompanionHUDProps> = ({
                 setIsSearchOpen(true);
               }}
               onFocus={() => setIsSearchOpen(true)}
-              placeholder="🔍 Search 522 players to record win..."
+              placeholder={`🔍 Search ${allPlayers.length} players to record win...`}
               className="w-full bg-slate-900 border border-amber-500/30 rounded-xl pl-9 pr-8 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400/30 transition shadow-inner"
             />
             {searchQuery && (

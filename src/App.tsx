@@ -74,6 +74,19 @@ export const App: React.FC = () => {
     return saved ? JSON.parse(saved) : DEFAULT_SETTINGS;
   });
 
+  // Helper to resolve a saved player against the active master dataset
+  const resolvePlayer = (savedPlayer: Player | null | undefined): Player | null => {
+    if (!savedPlayer) return null;
+    const byIdAndName = allPlayers.find(
+      (p) => p.id === savedPlayer.id && p.name.toLowerCase() === savedPlayer.name.toLowerCase()
+    );
+    if (byIdAndName) return byIdAndName;
+    const byName = allPlayers.find(
+      (p) => p.name.toLowerCase() === savedPlayer.name.toLowerCase()
+    );
+    return byName || null;
+  };
+
   // 25 Squad Slots (Playing XI + Impact + Bench)
   const [slots, setSlots] = useState<Slot[]>(() => {
     const saved = localStorage.getItem('ipl_v7_slots');
@@ -82,8 +95,12 @@ export const App: React.FC = () => {
         const parsed: Slot[] = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length === 25) {
           return parsed.map((s) => {
-            if (s && s.player && !allPlayers.some((p) => p.id === s.player!.id)) {
-              return { ...s, player: null, soldPrice: null };
+            if (s && s.player) {
+              const resolved = resolvePlayer(s.player);
+              if (!resolved) {
+                return { ...s, player: null, soldPrice: null };
+              }
+              return { ...s, player: resolved };
             }
             return s;
           });
@@ -100,7 +117,14 @@ export const App: React.FC = () => {
       try {
         const parsed: TargetPlayer[] = JSON.parse(saved);
         if (Array.isArray(parsed)) {
-          return parsed.filter((t) => t && t.player && t.player.id && allPlayers.some((p) => p.id === t.player.id));
+          return parsed
+            .map((t) => {
+              if (!t || !t.player) return null;
+              const resolved = resolvePlayer(t.player);
+              if (!resolved) return null;
+              return { ...t, player: resolved };
+            })
+            .filter((t): t is TargetPlayer => t !== null);
         }
       } catch (e) {}
     }
@@ -769,7 +793,7 @@ export const App: React.FC = () => {
               IPL AUCTION HELPER
             </span>
             <span className="hidden sm:inline-block ml-2 text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30">
-              522 Master Players • Drag & Drop XI/Bench
+              {allPlayers.length} Master Players • Drag & Drop XI/Bench
             </span>
           </div>
         </div>

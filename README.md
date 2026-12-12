@@ -15,10 +15,10 @@ A modern, fast, and feature-rich IPL auction helper web application built with R
 - **Exclusive Drag & Drop**:
   - Move players between Playing XI, Impact, and Bench with drag-and-drop or 1-click swap.
   - Ensures a player exists in only one slot exclusively (no duplicates).
-- **Official 522 Master Player Dataset**:
-  - Sourced directly from `ipl_auction_master_dataset_updated.csv`.
-  - Roles categorized: Wicket-Keepers (57), Batsmen (86), All-Rounders (180), and Bowlers (199).
-  - Filterable by Marquee Set (`Marquee Set 1`, `Set 1-4`, `WK1`, `FA1`, `AL1`, `SP1`, etc.) and Nationality (🇮🇳 / ✈️).
+- **Official 465 Master Player Dataset**:
+  - Sourced directly from `mega_auction_players.csv`.
+  - Roles categorized: Wicket-Keepers (53), Batsmen (87), All-Rounders (153), and Bowlers (172).
+  - Filterable by Marquee Set (`Marquee Set 1`, `Marquee Set 2`, `Set 1-4`, `WK1`, `FA1`, `AL1`, `SP1`, etc.) and Nationality (🇮🇳 / ✈️).
 - **Smart Next-Alternative Suggestions**:
   - When a target player is lost to a rival team, the system automatically suggests the top 5 available alternatives in the same role that fit your remaining purse and overseas quota.
 - **Winning Bid Modal**:

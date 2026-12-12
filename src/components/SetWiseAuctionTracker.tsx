@@ -89,7 +89,7 @@ export const SetWiseAuctionTracker: React.FC<SetWiseAuctionTrackerProps> = ({
     return map;
   }, [targets]);
 
-  // Ordered summaries for all 47 sets
+  // Ordered summaries for all sets
   const allSetSummaries = useMemo(() => {
     return getOrderedSetSummaries(allPlayers);
   }, [allPlayers]);
@@ -224,7 +224,7 @@ export const SetWiseAuctionTracker: React.FC<SetWiseAuctionTrackerProps> = ({
               <h2 className="text-base font-black text-white tracking-wide flex items-center gap-2">
                 SET-WISE AUCTION TRACKER
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
-                  47 Sets • Sequential Order
+                  {allSetSummaries.length} Sets • Sequential Order
                 </span>
               </h2>
               <p className="text-xs text-slate-400">
@@ -297,7 +297,7 @@ export const SetWiseAuctionTracker: React.FC<SetWiseAuctionTrackerProps> = ({
             onClick={() => setSetFilterCategory('WITH_TARGETS')}
             className="font-bold text-indigo-400 hover:underline"
           >
-            {setsWithTargetsCount} of 47 Sets
+            {setsWithTargetsCount} of {allSetSummaries.length} Sets
           </button>
         </div>
 
@@ -341,7 +341,7 @@ export const SetWiseAuctionTracker: React.FC<SetWiseAuctionTrackerProps> = ({
                 : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200'
             }`}
           >
-            All Sets (47)
+            All Sets ({allSetSummaries.length})
           </button>
           <button
             onClick={() => setSetFilterCategory('WITH_TARGETS')}

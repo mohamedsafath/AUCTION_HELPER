@@ -110,7 +110,7 @@ export const PlayerAssignModal: React.FC<PlayerAssignModalProps> = ({
               </h3>
             </div>
             <p className="text-xs text-slate-400 mt-0.5">
-              Suggested: <strong className="text-amber-400">{targetSlot.suggestedRole}</strong> • Official Master Dataset (522 Players)
+              Suggested: <strong className="text-amber-400">{targetSlot.suggestedRole}</strong> • Official Master Dataset ({playersList.length} Players)
             </p>
           </div>
           <button
@@ -200,7 +200,7 @@ export const PlayerAssignModal: React.FC<PlayerAssignModalProps> = ({
           <div className="border border-slate-800 rounded-xl max-h-56 overflow-y-auto divide-y divide-slate-800/60 bg-slate-950/50">
             {filteredPlayers.length === 0 ? (
               <div className="p-6 text-center text-slate-500 text-xs">
-                No players found matching your search in the 522 master list.
+                No players found matching your search in the {playersList.length} master list.
               </div>
             ) : (
               filteredPlayers.map((player) => {

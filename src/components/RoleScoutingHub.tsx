@@ -136,7 +136,7 @@ export const RoleScoutingHub: React.FC<RoleScoutingHubProps> = ({
               Role Scouting Hub & Alternatives
             </h2>
             <span className="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-semibold">
-              522 Master Players
+              {allPlayers.length} Master Players
             </span>
           </div>
           <p className="text-xs text-slate-400 mt-0.5">
